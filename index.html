@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:,">
 <title>우리 여행 가이드북</title>
 <meta name="description" content="2027년 2월 말 3박 4일, 홍콩과 오사카 두 가지 여행 가이드북">
-<meta property="og:type" content="website"><meta property="og:title" content="우리 여행 가이드북">
-<meta property="og:description" content="2027년 2월 말 3박 4일, 홍콩과 오사카 두 가지 여행 가이드북"><meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Hong_Kong_Harbour_Night_2019-06-11.jpg/1280px-Hong_Kong_Harbour_Night_2019-06-11.jpg">
-<meta name="theme-color" content="#111111">
-<link rel="preconnect" href="https://upload.wikimedia.org">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<meta property="og:type" content="website"><meta property="og:url" content="https://srnty132.github.io/travel-guide/"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="우리 여행 가이드북">
+<meta property="og:description" content="2027년 2월 말 3박 4일, 홍콩과 오사카 두 가지 여행 가이드북"><meta property="og:image" content="https://srnty132.github.io/travel-guide/photos/hk_cover-1600.jpg">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/guide.css">
 </head><body class="index"><header class="idx-head wrap"><p class="mast">TRAVEL BOOK 2027</p><h1>2월 말 3박 4일, 어디로 갈까?</h1>
 <p class="lead">2027년 2월 23일(화)부터 26일(금)까지, 대학생 둘이 1인 100만 원으로 가는 두 가지 계획이에요. 눌러서 가이드북을 열어 보세요.</p></header>
 <main><div class="picks"><a class="pick c-hk" href="hk/">
-  <img class="pick-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Hong_Kong_Harbour_Night_2019-06-11.jpg/960px-Hong_Kong_Harbour_Night_2019-06-11.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Hong_Kong_Harbour_Night_2019-06-11.jpg/960px-Hong_Kong_Harbour_Night_2019-06-11.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Hong_Kong_Harbour_Night_2019-06-11.jpg/1920px-Hong_Kong_Harbour_Night_2019-06-11.jpg 1920w" sizes="100vw" alt="홍콩" loading="eager" decoding="async" referrerpolicy="no-referrer"><span class="pick-shade"></span>
+  <img class="pick-img" src="photos/hk_cover-800.jpg" srcset="photos/hk_cover-800.jpg 800w, photos/hk_cover-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 50vw" alt="홍콩" loading="eager" decoding="async"><span class="pick-shade"></span>
   <span class="pick-in"><span class="latin">HONG KONG</span><span class="ko">홍콩 3박 4일</span>
-  <span class="pick-meta">1인 91.6만 원 · 남는 돈 8.4만 원</span><span class="pick-go">가이드북 열기 →</span></span></a><a class="pick c-osaka" href="osaka/">
-  <img class="pick-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/960px-Osaka_Dotonbori_yoru.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/960px-Osaka_Dotonbori_yoru.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg 1920w" sizes="100vw" alt="오사카" loading="eager" decoding="async" referrerpolicy="no-referrer"><span class="pick-shade"></span>
+  <span class="pick-meta">1인 87.4만 원, 남는 돈 12.6만 원</span><span class="pick-go">가이드북 열기</span></span></a><a class="pick c-osaka" href="osaka/">
+  <img class="pick-img" src="photos/os_cover-800.jpg" srcset="photos/os_cover-800.jpg 800w, photos/os_cover-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 50vw" alt="오사카" loading="eager" decoding="async"><span class="pick-shade"></span>
   <span class="pick-in"><span class="latin">OSAKA</span><span class="ko">오사카 3박 4일</span>
-  <span class="pick-meta">1인 78.8만 원 · 남는 돈 21.2만 원</span><span class="pick-go">가이드북 열기 →</span></span></a></div>
-<section class="wrap compare"><h2>한눈에 비교</h2><div class="scroll"><table><thead><tr><th></th><th>홍콩</th><th>오사카</th></tr></thead><tbody><tr><th>1인 경비</th><td>91.6만 원</td><td>78.8만 원</td></tr><tr><th>남는 돈</th><td>8.4만 원</td><td>21.2만 원</td></tr><tr><th>비행시간</th><td>갈 때 약 4시간, 올 때 약 3시간 40분</td><td>갈 때·올 때 약 2시간</td></tr><tr><th>2월 날씨</th><td>15~19도</td><td>3~11도</td></tr><tr><th>하이라이트</th><td>딤섬 점심 / 스타페리 / 빅 부다와 포린사</td><td>신세카이 쿠시카츠 / 닌텐도 월드 정리권 / 후시미 이나리</td></tr></tbody></table></div></section></main>
-<footer class="foot"><div class="wrap"><p>가격은 2026년 12월 10일에 확인한 값이에요. 사진은 위키미디어 공용, 출처는 각 가이드북 아래에 있어요.</p></div></footer>
-</body></html>
+  <span class="pick-meta">1인 76.9만 원, 남는 돈 23.1만 원</span><span class="pick-go">가이드북 열기</span></span></a></div>
+<section class="wrap compare"><h2>한눈에 비교</h2><div class="tbl"><table><thead><tr><th></th><th>홍콩</th><th>오사카</th></tr></thead><tbody><tr><th>1인 총경비</th><td>873,864원</td><td>768,873원</td></tr><tr><th>남는 돈</th><td>126,136원</td><td>231,127원</td></tr><tr><th>항공권 (1인)</th><td>357,300원</td><td>358,400원</td></tr><tr><th>숙소 (1인)</th><td>149,424원</td><td>57,623원</td></tr><tr><th>현지에서 쓰는 돈</th><td>HKD 1,732.5 (약 29.6만 원)</td><td>34,200엔 (약 28.4만 원)</td></tr><tr><th>비행시간</th><td>갈 때 약 4시간, 올 때 약 3시간 40분</td><td>갈 때·올 때 약 2시간</td></tr><tr><th>2월 기온</th><td>15~19도</td><td>3~11도</td></tr><tr><th>대표 일정</th><td>딤섬 점심, 스타페리, 빅 부다와 포린사</td><td>신세카이 쿠시카츠, 닌텐도 월드 정리권, 후시미 이나리</td></tr></tbody></table></div>
+<p class="note">금액은 1인 기준이에요. 가격은 2026년 12월 10일에 확인한 값이에요.</p></section></main>
+<footer class="foot"><div class="wrap"><p>사진은 위키미디어 공용, 출처는 각 가이드북 맨 아래에 있어요.</p></div></footer>
+<script src="assets/app.js"></script></body></html>

@@ -1,91 +1,134 @@
+/* Guidebook page behaviour. No inline code anywhere: this file and data.js are the only scripts (strict CSP). */
 (function () {
-  var G = window.GUIDE || {};
-
-  // D-day from the viewer's own date
-  var dd = document.getElementById('dday');
-  if (dd && G.start) {
-    var t = new Date(G.start[0], G.start[1], G.start[2]);
-    var n = new Date();
-    var d = Math.round((t - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
-    dd.textContent = d > 0 ? 'D-' + d : (d === 0 ? '오늘 출발' : (d > -4 ? '여행 중' : '다녀왔어요'));
-  }
-
-  // packing checklist, kept on this device
-  var key = 'guide-pack-' + (G.slug || 'x');
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (err) { saved = {}; }
-  document.querySelectorAll('.pack input').forEach(function (c) {
-    c.checked = !!saved[c.id];
-    c.addEventListener('change', function () {
-      saved[c.id] = c.checked;
-      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (err) {}
-    });
-  });
-
-  // highlight the tab of the section on screen
-  var links = Array.prototype.slice.call(document.querySelectorAll('.tabs-in a[href^="#"]'));
-  if ('IntersectionObserver' in window && links.length) {
-    var byId = {};
-    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove('on'); });
-        var a = byId[en.target.id];
-        if (a) {
-          a.classList.add('on');
-          a.scrollIntoView({ block: 'nearest', inline: 'center' });
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
-  }
-
-  // map
-  var box = document.getElementById('mapbox');
-  if (!box || !window.L || !G.points || !G.points.length) {
-    if (box) box.textContent = '지도를 불러오지 못했어요. 각 장소의 "구글 지도에서 열기"를 눌러 주세요.';
+  'use strict';
+  // Refuse to run inside someone else's frame (clickjacking).
+  if (window.top !== window.self) {
+    document.documentElement.hidden = true;
+    try { window.top.location = window.self.location.href; } catch (e) { /* cross-origin: stay hidden */ }
     return;
   }
-  var map = L.map(box, { scrollWheelZoom: false, tap: true });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
-  var markers = G.points.map(function (p) {
-    var icon = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15],
-      html: '<div class="pinn" style="background:' + G.colors[p.d - 1] + '">' + p.k + '</div>' });
-    var m = L.marker([p.lat, p.lon], { icon: icon, title: p.name });
-    var pop = document.createElement('div');
-    var b = document.createElement('b');
-    b.textContent = p.d + '일차 ' + p.k + '. ' + p.name;
-    var s = document.createElement('div');
-    s.textContent = p.time;
-    pop.appendChild(b); pop.appendChild(s);
-    m.bindPopup(pop);
-    m.day = p.d;
-    return m;
-  });
-  var layer = L.layerGroup(markers).addTo(map);
-  var lines = {};
-  [1, 2, 3, 4].forEach(function (d) {
-    var pts = G.points.filter(function (p) { return p.d === d; }).map(function (p) { return [p.lat, p.lon]; });
-    if (pts.length > 1) lines[d] = L.polyline(pts, { color: G.colors[d - 1], weight: 3, opacity: .7, dashArray: '6 6' });
-  });
-  function show(day) {
-    layer.clearLayers();
-    Object.keys(lines).forEach(function (d) { map.removeLayer(lines[d]); });
-    var vis = markers.filter(function (m) { return !day || m.day === day; });
-    vis.forEach(function (m) { layer.addLayer(m); });
-    Object.keys(lines).forEach(function (d) { if (!day || +d === day) lines[d].addTo(map); });
-    map.fitBounds(L.featureGroup(vis).getBounds().pad(0.15), { maxZoom: 15 });
+  var G = window.GUIDE;
+  var DAY_COLORS = { 1: '#e4572e', 2: '#1f8ac0', 3: '#2f9e5a', 4: '#7a5cc7' };
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  };
+
+  // D-day and "today" pill
+  if (G && G.start) {
+    var start = new Date(G.start[0], G.start[1], G.start[2]);
+    var now = new Date();
+    var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((start - today0) / 86400000);
+    var dd = document.getElementById('dday');
+    if (dd) {
+      if (diff > 0) dd.textContent = 'D-' + diff;
+      else if (diff > -G.days) dd.textContent = (1 - diff) + '일차 여행 중';
+      else dd.textContent = '다녀왔어요';
+    }
+    var pill = document.getElementById('today');
+    if (pill && diff <= 0 && diff > -G.days) {
+      var n = 1 - diff;
+      pill.textContent = '오늘은 ' + n + '일차, 일정 보기';
+      pill.setAttribute('href', '#d' + n);
+      pill.hidden = false;
+    }
   }
-  show(0);
-  document.querySelectorAll('.chip').forEach(function (c) {
-    c.addEventListener('click', function () {
-      document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
-      c.classList.add('on');
-      show(+c.getAttribute('data-day'));
+
+  // Packing checklist, remembered on this phone only
+  if (G) {
+    var key = 'guide-pack-' + G.slug;
+    var saved = {};
+    try { saved = JSON.parse(store.get(key) || '{}') || {}; } catch (e) { saved = {}; }
+    document.querySelectorAll('.pack input[type=checkbox]').forEach(function (box) {
+      if (saved[box.id] === true) box.checked = true;
+      box.addEventListener('change', function () {
+        saved[box.id] = box.checked;
+        store.set(key, JSON.stringify(saved));
+      });
     });
+  }
+
+  // Money calculator: local currency <-> won, both ways
+  var cl = document.getElementById('calc-l');
+  var ck = document.getElementById('calc-k');
+  if (G && cl && ck) {
+    var num = function (s) { var v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? v : null; };
+    var fmt = function (v, dec) { return v.toLocaleString('ko-KR', { maximumFractionDigits: dec }); };
+    cl.addEventListener('input', function () {
+      var v = num(cl.value);
+      ck.value = v === null ? '' : fmt(Math.round(v * G.rate), 0);
+    });
+    ck.addEventListener('input', function () {
+      var v = num(ck.value);
+      cl.value = v === null ? '' : fmt(v / G.rate, G.cur === 'JPY' ? 0 : 1);
+    });
+  }
+
+  // Which section is on screen: highlight the top tabs and the bottom bar
+  var links = Array.prototype.slice.call(document.querySelectorAll('.tabs a[href^="#"], .bnav a[href^="#"]'));
+  var ids = [];
+  links.forEach(function (a) { var id = a.getAttribute('href').slice(1); if (ids.indexOf(id) < 0) ids.push(id); });
+  var secs = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+      var cur = null;
+      secs.forEach(function (s) { if (visible[s.id] && !cur) cur = s.id; });
+      if (!cur) return;
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+
+  // Map: OpenStreetMap tiles, numbered pins per day, dashed route per day, day filter
+  var box = document.getElementById('mapbox');
+  if (G && box && window.L && G.points && G.points.length) {
+    var L = window.L;
+    var map = L.map(box, { scrollWheelZoom: false, tap: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
+    }).addTo(map);
+    var layers = {};
+    var all = [];
+    G.points.forEach(function (p) {
+      var g = layers[p.d] || (layers[p.d] = L.featureGroup());
+      var icon = L.divIcon({ className: '', html: '<span class="pinn d' + p.d + '">' + p.k + '</span>', iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+      var pop = document.createElement('div');
+      var b = document.createElement('b');
+      b.textContent = p.name;
+      var s = document.createElement('span');
+      s.textContent = p.d + '일차 ' + p.k + '번째, ' + p.time;
+      pop.appendChild(b);
+      pop.appendChild(s);
+      L.marker([p.lat, p.lon], { icon: icon, title: p.name, alt: p.name }).bindPopup(pop).addTo(g);
+      all.push([p.lat, p.lon]);
+    });
+    Object.keys(layers).forEach(function (d) {
+      var pts = G.points.filter(function (p) { return String(p.d) === d; }).map(function (p) { return [p.lat, p.lon]; });
+      if (pts.length > 1) L.polyline(pts, { color: DAY_COLORS[d] || '#333', weight: 3, opacity: 0.75, dashArray: '6 6', interactive: false }).addTo(layers[d]);
+      layers[d].addTo(map);
+    });
+    var fitAll = function () { map.fitBounds(L.latLngBounds(all), { padding: [28, 28] }); };
+    fitAll();
+    document.querySelectorAll('.mchips .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var d = chip.getAttribute('data-day');
+        document.querySelectorAll('.mchips .chip').forEach(function (c) { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        Object.keys(layers).forEach(function (k) {
+          if (d === '0' || d === k) layers[k].addTo(map); else map.removeLayer(layers[k]);
+        });
+        if (d === '0') fitAll(); else map.fitBounds(layers[d].getBounds(), { padding: [28, 28], maxZoom: 15 });
+      });
+    });
+    // the map box may be sized after load on phones
+    window.addEventListener('load', function () { map.invalidateSize(); });
+  }
+
+  // Photos that fail to load: hide the broken picture, keep the layout
+  document.querySelectorAll('img').forEach(function (img) {
+    img.addEventListener('error', function () { img.classList.add('broken'); img.removeAttribute('srcset'); img.alt = ''; }, { once: true });
   });
 })();
