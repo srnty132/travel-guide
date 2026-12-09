@@ -5,7 +5,7 @@
    TYPE Anton for latin display and big numerals, Pretendard for everything Korean
    LAYOUT laptop: full-screen cover, then course beside spot features; phone: one column, day cards swipe sideways */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#15161a,#f2f2f4);--muted:light-dark(#5d626e,#a9adb8);--line:light-dark(#e6e7eb,#2c2e35);--soft:light-dark(#f3f4f7,#1b1c21);--main:#d7261e;--main2:#ffcf33;--onmain:#fff}
-.c-osaka{--main:light-dark(#1f3c88,#7d9be8);--main2:#e1462c}
+.c-osaka{--main:light-dark(#1f3c88,#4f74d9);--main2:#ff8a5c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
