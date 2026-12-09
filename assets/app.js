@@ -65,6 +65,18 @@
     });
   }
 
+  // Jumps inside the page do not pile up in the history, so one tap of Back leaves the guide
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    ev.preventDefault();
+    el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// or sandbox */ }
+  });
+
   // Which section is on screen: highlight the top tabs and the bottom bar
   var links = Array.prototype.slice.call(document.querySelectorAll('.tabs a[href^="#"], .bnav a[href^="#"]'));
   var ids = [];

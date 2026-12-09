@@ -51,7 +51,8 @@ i.est{color:var(--est);background:var(--estbg)}
 .cover{position:relative;height:100vh;height:100svh;min-height:560px;max-height:920px;background:#111;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.86) 100%)}
-.cover .mast{position:absolute;z-index:1;top:max(18px,env(safe-area-inset-top,0px));left:var(--pad);font-family:Anton,Impact,sans-serif;font-size:16px;letter-spacing:.03em}
+.cover .home-link{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top,0px));left:var(--pad);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:99px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.3)}
+.cover .home-link .ic{width:18px;height:18px}
 .cover-in{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 var(--pad) calc(var(--bnav) + env(safe-area-inset-bottom,0px) + 22px)}
 .cover h1{display:flex;flex-direction:column;gap:4px}
 .latin{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.92;letter-spacing:-.005em}
@@ -66,9 +67,11 @@ i.est{color:var(--est);background:var(--estbg)}
 
 /* navigation */
 .tabs{display:none}
-.bnav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(7,1fr);background:var(--bg);border-top:1px solid var(--line);
+.bnav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(8,1fr);background:var(--bg);border-top:1px solid var(--line);
   padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
 .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:var(--bnav);text-decoration:none;color:var(--muted);font-size:11px;font-weight:700;position:relative}
+.bnav .bhome{color:var(--ink);border-right:1px solid var(--line)}
+.bnav span{white-space:nowrap;letter-spacing:-.02em}
 .bnav a .ic{width:22px;height:22px}
 .bnav .bd b{font:22px/1 Anton,Impact,sans-serif;color:var(--dc)}
 .bnav a.on{color:var(--ink)}
