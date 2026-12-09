@@ -126,6 +126,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--main);padding:10px 0}
 .chip::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dc,var(--ink));margin-right:7px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mapbox{height:min(68svh,560px);min-height:380px;border-radius:16px;overflow:hidden;background:var(--soft)}
+.chip[data-day="0"]::before{display:none}
 .pinn{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font:16px/1 Anton,Impact,sans-serif;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .leaflet-popup-content{font:14px/1.5 "Pretendard Variable",sans-serif;margin:10px 14px}
 
@@ -235,6 +236,7 @@ td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertic
 .eat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .r-grid,.b-grid{grid-template-columns:minmax(0,1fr)}
 }
+@media(min-width:640px) and (max-width:980px){.spots-col{grid-template-columns:repeat(2,minmax(0,1fr))}.spots-col .h3{grid-column:1/-1;margin-bottom:0}}
 @media(max-width:600px){
 .facts{grid-template-columns:repeat(2,max-content);gap:10px 26px}
 .cover-in{padding-bottom:40px}

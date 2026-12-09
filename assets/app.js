@@ -48,9 +48,9 @@
     return;
   }
   var map = L.map(box, { scrollWheelZoom: false, tap: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd',
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   var markers = G.points.map(function (p) {
     var icon = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15],
