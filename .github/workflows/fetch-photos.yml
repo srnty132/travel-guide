@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['photos/sources.txt']
+    paths: ['photos/sources.txt', '.github/scripts/fetch_photos.py', '.github/workflows/fetch-photos.yml']
 permissions:
   contents: write
 concurrency:
@@ -19,20 +19,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Download and resize
         run: |
-          set -euo pipefail
-          UA="travel-guide-photo-fetch/1.0 (https://github.com/srnty132/travel-guide)"
-          while IFS=$'\t' read -r key url; do
-            [ -z "$key" ] && continue
-            if [ -f "photos/$key-800.jpg" ] && [ -f "photos/$key-1600.jpg" ]; then continue; fi
-            for i in 1 2 3; do
-              if curl -fsSL --retry 2 -A "$UA" -o "/tmp/$key.jpg" "$url"; then break; fi
-              sleep 5
-            done
-            convert "/tmp/$key.jpg" -auto-orient -resize '1600x1600>' -strip -interlace Plane -quality 78 "photos/$key-1600.jpg"
-            convert "/tmp/$key.jpg" -auto-orient -resize '800x800>' -strip -interlace Plane -quality 74 "photos/$key-800.jpg"
-            sleep 1
-          done < photos/sources.txt
-          ls -la photos | head -5
+          python3 -m pip install --quiet pillow==11.3.0
+          python3 .github/scripts/fetch_photos.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
